@@ -1,59 +1,78 @@
-# AbcOrderManagementFrontend
+# Sistema de Gestión de Pedidos ABC
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.5.
+Este proyecto es una aplicación web frontend desarrollada para la gestión administrativa de pedidos y usuarios. Implementada con Angular y diseñada siguiendo estándares profesionales de arquitectura y experiencia de usuario.
 
-## Development server
+## Características Principales
 
-To start a local development server, run:
+- **Sistema de Autenticación:** Formulario de acceso con validaciones y manejo de sesiones.
+- **Gestión de Roles:** Control de acceso diferenciado para administradores y usuarios estándar.
+- **Interfaz Administrativa:** Módulos de Gestión de Pedidos, Usuarios, Reportes y Configuración.
+- **Diseño Responsive:** Layout adaptado a dispositivos móviles, tablets y escritorio.
+- **Modo Oscuro/Claro:** Implementación nativa mediante variables CSS y persistencia de tema.
+- **Integración de API:** Consumo de servicios externos (PokéAPI) para demostración de manejo de datos asíncronos.
+- **Estilos:** Implementación personalizada con CSS puro y sistema de diseño escalable.
 
-```bash
-ng serve
-```
+## Requisitos Técnicos
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Node.js v22 o superior
+- Angular CLI v21
+- Docker (opcional para despliegue en contenedores)
 
-## Code scaffolding
+## Instalación y Ejecución Local
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+1. Instalar dependencias:
 
-```bash
-ng generate component component-name
-```
+   ```bash
+   npm install
+   ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+2. Iniciar servidor de desarrollo:
+   ```bash
+   npm run start
+   ```
+   La aplicación estará disponible en `http://localhost:4200`.
 
-```bash
-ng generate --help
-```
+## Dockerización
 
-## Building
+La aplicación incluye soporte completo para Docker utilizando una construcción multi-etapa (multi-stage build) para optimizar el tamaño de la imagen y la seguridad en producción.
 
-To build the project run:
+### Construcción de la Imagen
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Desde la raíz del proyecto, ejecute:
 
 ```bash
-ng e2e
+docker build -t abc-order-management .
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Ejecución del Contenedor
 
-## Additional Resources
+Una vez construida la imagen, inicie el contenedor:
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+docker run -d -p 8080:80 abc-order-management
+```
+
+Acceda a la aplicación mediante `http://localhost:8080`.
+
+### Uso de Docker Compose
+
+Para una mayor facilidad en el despliegue, se incluye un archivo `docker-compose.yml`. Para iniciar la aplicación, ejecute:
+
+```bash
+docker-compose up -d --build
+```
+
+Esto construirá la imagen y levantará el contenedor en `http://localhost:8080` de forma automática.
+
+## Estructura del Proyecto
+
+- `src/app/core`: Servicios globales, modelos, guards e interceptores.
+- `src/app/features`: Módulos funcionales de la aplicación (Orders, Users, Auth, Dashboard).
+- `src/app/shared`: Componentes y utilidades reutilizables.
+- `src/styles`: Sistema de diseño global basado en CSS moderno.
+
+## Decisiones Técnicas
+
+- **Angular Signals:** Se utiliza para el manejo reactivo del estado en servicios y componentes.
+- **CSS Puro:** La totalidad de los estilos se ha implementado sin frameworks externos para demostrar el dominio de Flexbox, Grid y Variables CSS.
+- **Nginx:** Se ha configurado como servidor de producción dentro de Docker para asegurar el correcto funcionamiento de las rutas Single Page Application (SPA).

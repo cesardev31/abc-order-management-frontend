@@ -1,0 +1,115 @@
+<div class="api-demo">
+  <div class="api-demo__header">
+    <h1>🌐 API Demo - PokéAPI</h1>
+    <p>Integración con <a href="https://pokeapi.co" target="_blank" rel="noopener">pokeapi.co</a></p>
+  </div>
+
+  <!-- Loading State -->
+  @if (isLoading()) {
+    <div class="api-demo__loading">
+      <div class="spinner spinner-lg"></div>
+      <p>Cargando Pokémon...</p>
+    </div>
+  }
+
+  <!-- Error State -->
+  @if (error()) {
+    <div class="api-demo__error card">
+      <span>⚠️</span>
+      <span>{{ error() }}</span>
+      <button class="btn btn-primary btn-sm" (click)="loadPokemon()">Reintentar</button>
+    </div>
+  }
+
+  <!-- Pokemon Grid -->
+  @if (!isLoading() && !error()) {
+    <div class="pokemon-grid">
+      @for (pokemon of pokemonList(); track pokemon.id) {
+        <div class="pokemon-card card" (click)="selectPokemon(pokemon)">
+          <div class="pokemon-card__image">
+            <img
+              [src]="pokemon.sprites.other['official-artwork'].front_default || pokemon.sprites.front_default"
+              [alt]="pokemon.name"
+            />
+          </div>
+          <div class="pokemon-card__content">
+            <span class="pokemon-card__id">#{{ pokemon.id.toString().padStart(3, '0') }}</span>
+            <h3 class="pokemon-card__name">{{ capitalize(pokemon.name) }}</h3>
+            <div class="pokemon-card__types">
+              @for (type of pokemon.types; track type.type.name) {
+                <span
+                  class="pokemon-type"
+                  [style.background-color]="getTypeColor(type.type.name)"
+                >
+                  {{ capitalize(type.type.name) }}
+                </span>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Pagination -->
+    <div class="api-demo__pagination">
+      <button
+        class="btn btn-outline"
+        [disabled]="currentPage() === 1"
+        (click)="goToPage(currentPage() - 1)"
+      >
+        ← Anterior
+      </button>
+      <span class="api-demo__page">Página {{ currentPage() }}</span>
+      <button
+        class="btn btn-outline"
+        (click)="goToPage(currentPage() + 1)"
+      >
+        Siguiente →
+      </button>
+    </div>
+  }
+
+  <!-- Pokemon Detail Modal -->
+  @if (selectedPokemon()) {
+    <div class="modal-overlay" (click)="closeDetails()">
+      <div class="modal card" (click)="$event.stopPropagation()">
+        <button class="modal__close" (click)="closeDetails()">✕</button>
+        
+        <div class="modal__content">
+          <img
+            class="modal__image"
+            [src]="selectedPokemon()!.sprites.other['official-artwork'].front_default"
+            [alt]="selectedPokemon()!.name"
+          />
+          
+          <div class="modal__info">
+            <span class="pokemon-card__id">#{{ selectedPokemon()!.id.toString().padStart(3, '0') }}</span>
+            <h2>{{ capitalize(selectedPokemon()!.name) }}</h2>
+            
+            <div class="modal__stats">
+              <div class="modal__stat">
+                <span class="modal__stat-label">Altura</span>
+                <span class="modal__stat-value">{{ selectedPokemon()!.height / 10 }} m</span>
+              </div>
+              <div class="modal__stat">
+                <span class="modal__stat-label">Peso</span>
+                <span class="modal__stat-value">{{ selectedPokemon()!.weight / 10 }} kg</span>
+              </div>
+            </div>
+
+            <div class="pokemon-card__types">
+              @for (type of selectedPokemon()!.types; track type.type.name) {
+                <span
+                  class="pokemon-type pokemon-type--lg"
+                  [style.background-color]="getTypeColor(type.type.name)"
+                >
+                  {{ capitalize(type.type.name) }}
+                </span>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

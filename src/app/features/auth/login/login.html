@@ -1,0 +1,84 @@
+<div class="login-card card">
+  <div class="login-card__header">
+    <div class="login-card__logo">📦</div>
+    <h1 class="login-card__title">ABC Orders</h1>
+    <p class="login-card__subtitle">Inicia sesión para continuar</p>
+  </div>
+
+  <form class="login-card__form" (ngSubmit)="onSubmit()">
+    <!-- Error message -->
+    @if (error()) {
+      <div class="login-card__error">
+        <span>⚠️</span>
+        <span>{{ error() }}</span>
+      </div>
+    }
+
+    <!-- Username field -->
+    <div class="form-group">
+      <label class="label label-required" for="username">Usuario</label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        class="input"
+        [class.input-error]="username && !isUsernameValid"
+        placeholder="Ingresa tu usuario"
+        [(ngModel)]="username"
+        autocomplete="username"
+        required
+      />
+      @if (username && !isUsernameValid) {
+        <span class="form-error">El usuario debe tener al menos 3 caracteres</span>
+      }
+    </div>
+
+    <!-- Password field -->
+    <div class="form-group">
+      <label class="label label-required" for="password">Contraseña</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        class="input"
+        [class.input-error]="password && !isPasswordValid"
+        placeholder="Ingresa tu contraseña"
+        [(ngModel)]="password"
+        autocomplete="current-password"
+        required
+      />
+      @if (password && !isPasswordValid) {
+        <span class="form-error">La contraseña debe tener al menos 6 caracteres</span>
+      }
+    </div>
+
+    <!-- Submit button -->
+    <button
+      type="submit"
+      class="btn btn-primary login-card__submit"
+      [disabled]="!isFormValid || isLoading()"
+    >
+      @if (isLoading()) {
+        <span class="spinner spinner-sm"></span>
+        <span>Ingresando...</span>
+      } @else {
+        <span>Iniciar Sesión</span>
+      }
+    </button>
+  </form>
+
+  <!-- Demo credentials -->
+  <div class="login-card__demo">
+    <p class="login-card__demo-title">👤 Usuarios de prueba:</p>
+    <div class="login-card__demo-users">
+      <div class="login-card__demo-user">
+        <span class="badge badge-primary">Admin</span>
+        <code>admin / 123456</code>
+      </div>
+      <div class="login-card__demo-user">
+        <span class="badge badge-info">Usuario</span>
+        <code>usuario / 123456</code>
+      </div>
+    </div>
+  </div>
+</div>

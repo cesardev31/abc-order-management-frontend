@@ -1,0 +1,234 @@
+<div class="page-header">
+  <div class="header-info">
+    <h1>👥 Gestión de Usuarios</h1>
+    <p class="text-secondary">Administra los accesos y roles de los usuarios del sistema</p>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-primary" (click)="openAddModal()">
+      <span class="mr-2">➕</span> Nuevo Usuario
+    </button>
+  </div>
+</div>
+
+<!-- Stats Summary -->
+<div class="stats-grid mb-6">
+  <div class="card stat-card">
+    <div class="stat-info">
+      <span class="stat-label">Total Usuarios</span>
+      <span class="stat-value">{{ stats().total }}</span>
+    </div>
+    <div class="stat-icon bg-info-light">👥</div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-info">
+      <span class="stat-label">Activos</span>
+      <span class="stat-value">{{ stats().active }}</span>
+    </div>
+    <div class="stat-icon bg-success-light">🟢</div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-info">
+      <span class="stat-label">Administradores</span>
+      <span class="stat-value">{{ stats().admins }}</span>
+    </div>
+    <div class="stat-icon bg-primary-light">🛡️</div>
+  </div>
+</div>
+
+<!-- Filters -->
+<div class="card p-4 mb-6">
+  <div class="filters-actions">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        class="input"
+        placeholder="Buscar por nombre o email..."
+        [ngModel]="filter().search"
+        (ngModelChange)="onSearchChange($event)"
+      />
+    </div>
+
+    <div class="filter-group">
+      <label class="label mb-0">Rol:</label>
+      <select
+        class="select"
+        [ngModel]="filter().role"
+        (ngModelChange)="onRoleFilterChange($event)"
+      >
+        <option value="all">Todos los Roles</option>
+        <option value="admin">Administrador</option>
+        <option value="user">Usuario Estándar</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- Users Table -->
+<div class="card overflow-hidden shadow-sm">
+  <div class="table-container">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Usuario</th>
+          <th>Rol</th>
+          <th>Estado</th>
+          <th>Teléfono</th>
+          <th>Fecha Registro</th>
+          <th class="text-right">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (isLoading()) {
+          @for (i of [1,2,3,4,5]; track i) {
+            <tr>
+              <td>
+                <div class="flex items-center gap-3">
+                  <div class="skeleton rounded-full w-10 h-10"></div>
+                  <div class="flex flex-col gap-2">
+                    <div class="skeleton w-24 h-4"></div>
+                    <div class="skeleton w-32 h-3"></div>
+                  </div>
+                </div>
+              </td>
+              <td><div class="skeleton w-16 h-5 rounded-full"></div></td>
+              <td><div class="skeleton w-20 h-5 rounded-full"></div></td>
+              <td><div class="skeleton w-28 h-4"></div></td>
+              <td><div class="skeleton w-24 h-4"></div></td>
+              <td><div class="skeleton ml-auto w-16 h-8 rounded-lg"></div></td>
+            </tr>
+          }
+        } @else if (users().length === 0) {
+          <tr>
+            <td colspan="6">
+              <div class="p-12 text-center text-muted">
+                <div class="text-4xl mb-4">🔍</div>
+                <p>No se encontraron usuarios con los criterios de búsqueda.</p>
+              </div>
+            </td>
+          </tr>
+        } @else {
+          @for (user of users(); track user.id) {
+            <tr>
+              <td>
+                <div class="flex items-center gap-3">
+                  <div class="avatar avatar-sm">
+                    {{ user.username.charAt(0).toUpperCase() }}
+                  </div>
+                  <div class="flex flex-col">
+                    <span class="font-bold text-primary">{{ user.username }}</span>
+                    <span class="text-xs text-muted">{{ user.email }}</span>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="badge" [class]="user.role === 'admin' ? 'badge-primary' : 'badge-outline'">
+                  {{ user.role === 'admin' ? '🛡️ Admin' : '👤 User' }}
+                </span>
+              </td>
+              <td>
+                <span class="badge" [class]="getStatusClass(user.status)">
+                  {{ getStatusLabel(user.status) }}
+                </span>
+              </td>
+              <td class="text-sm">{{ user.phone || '-' }}</td>
+              <td class="text-sm text-secondary">{{ user.createdAt | date:'mediumDate' }}</td>
+              <td class="text-right">
+                <div class="flex justify-end gap-1">
+                  <button class="btn btn-ghost btn-icon btn-sm" (click)="openEditModal(user)" title="Editar">✏️</button>
+                  <button 
+                    class="btn btn-ghost btn-icon btn-sm text-error" 
+                    (click)="deleteUser(user.id)" 
+                    title="Eliminar"
+                    [disabled]="user.id === 'u1'"
+                  >🗑️</button>
+                </div>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal Crear/Editar Usuario -->
+@if (isModalOpen()) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <div class="modal max-w-md" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="font-bold">{{ isEditing() ? '📝 Editar Usuario' : '➕ Nuevo Usuario' }}</h2>
+        <button class="btn btn-ghost btn-icon rounded-full" (click)="closeModal()">✕</button>
+      </div>
+
+      <form (ngSubmit)="saveUser()" #userForm="ngForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="label label-required">Nombre de Usuario</label>
+            <input 
+              type="text" 
+              name="username" 
+              class="input" 
+              [(ngModel)]="userModel.username" 
+              required
+              minlength="3"
+              #username="ngModel"
+              [class.input-error]="username.invalid && username.touched"
+            >
+            @if (username.invalid && username.touched) {
+              <span class="form-error">El nombre debe tener al menos 3 caracteres</span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label class="label label-required">Correo Electrónico</label>
+            <input 
+              type="email" 
+              name="email" 
+              class="input" 
+              [(ngModel)]="userModel.email" 
+              required
+              email
+              #email="ngModel"
+              [class.input-error]="email.invalid && email.touched"
+            >
+            @if (email.invalid && email.touched) {
+              <span class="form-error">Ingresa un correo válido</span>
+            }
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="form-group">
+              <label class="label">Rol</label>
+              <select name="role" class="select" [(ngModel)]="userModel.role">
+                <option value="user">Usuario</option>
+                <option value="admin">Administrador</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="label">Estado</label>
+              <select name="status" class="select" [(ngModel)]="userModel.status">
+                <option value="active">Activo</option>
+                <option value="inactive">Inactivo</option>
+                <option value="suspended">Suspendido</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="label">Teléfono</label>
+            <input type="text" name="phone" class="input" [(ngModel)]="userModel.phone" placeholder="+1 (555) 000-0000">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" (click)="closeModal()" [disabled]="isLoading()">Cancelar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="userForm.invalid || isLoading()">
+            @if (isLoading()) { <span class="spinner spinner-sm mr-2"></span> }
+            {{ isEditing() ? 'Actualizar' : 'Crear Usuario' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

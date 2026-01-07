@@ -1,0 +1,113 @@
+<div class="page-header">
+  <div class="header-info">
+    <h1>📈 Panel de Reportes</h1>
+    <p class="text-secondary">Análisis detallado del rendimiento de la plataforma</p>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-outline">
+      <span>📥</span> Descargar CSV
+    </button>
+    <button class="btn btn-primary">
+      <span>📅</span> Últimos 30 días
+    </button>
+  </div>
+</div>
+
+<!-- KPI Cards -->
+<div class="stats-grid mb-8">
+  @for (kpi of kpis(); track kpi.label) {
+    <div class="card stat-card p-5">
+      <div class="stat-info">
+        <span class="stat-label">{{ kpi.label }}</span>
+        <span class="stat-value">
+          @if (kpi.label.includes('Ingresos')) {
+            {{ kpi.value | currency }}
+          } @else {
+            {{ kpi.value }}
+          }
+        </span>
+      </div>
+      <div class="stat-icon" [style.backgroundColor]="'var(--color-' + kpi.color + '-50)'" [style.color]="'var(--color-' + kpi.color + '-600)'">
+        {{ kpi.icon }}
+      </div>
+    </div>
+  }
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+  <!-- Ventas Mensuales (Gráfico de Barras CSS) -->
+  <div class="card lg:col-span-2 p-6">
+    <div class="flex items-center justify-between mb-8">
+      <h3 class="font-bold">Ventas Mensuales (2024)</h3>
+      <div class="flex gap-2">
+        <span class="badge badge-primary">Ingresos</span>
+      </div>
+    </div>
+    
+    <div class="chart-container">
+      <div class="bar-chart">
+        @for (item of monthlyPerformance; track item.month) {
+          <div class="bar-group">
+            <div class="bar-wrapper">
+              <div class="bar" [style.height.%]="item.value" [attr.data-value]="item.label"></div>
+            </div>
+            <span class="bar-label">{{ item.month }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Distribución por Categoría -->
+  <div class="card p-6">
+    <h3 class="font-bold mb-6">Ventas por Categoría</h3>
+    <div class="category-list">
+      @for (cat of categoriesData; track cat.name) {
+        <div class="category-item mb-4">
+          <div class="flex justify-between text-sm mb-1">
+            <span class="font-medium">{{ cat.name }}</span>
+            <span class="text-muted">{{ cat.percentage }}%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="cat.percentage" [style.backgroundColor]="cat.color"></div>
+          </div>
+        </div>
+      }
+    </div>
+    <div class="divider"></div>
+    <p class="text-xs text-muted italic">Basado en los últimos 500 pedidos procesados.</p>
+  </div>
+</div>
+
+<!-- Top Productos -->
+<div class="card p-0 overflow-hidden shadow-sm">
+  <div class="p-6 border-bottom">
+    <h3 class="font-bold">Productos con Mayor Rendimiento</h3>
+  </div>
+  <div class="table-container">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th class="text-center">Unidades</th>
+          <th class="text-right">Ingresos</th>
+          <th class="text-right">Crecimiento</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (prod of topProducts; track prod.name) {
+          <tr>
+            <td class="font-medium">{{ prod.name }}</td>
+            <td class="text-center">{{ prod.sales }}</td>
+            <td class="text-right font-semibold">{{ prod.revenue | currency }}</td>
+            <td class="text-right">
+              <span class="badge" [class]="prod.growth.startsWith('+') ? 'badge-success' : 'badge-error'">
+                {{ prod.growth }}
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

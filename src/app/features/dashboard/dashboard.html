@@ -1,0 +1,74 @@
+<div class="dashboard">
+  <!-- Welcome Section -->
+  <div class="dashboard__welcome">
+    <h1>¡Hola, {{ currentUser()?.username }}! 👋</h1>
+    <p>Bienvenido al panel de control de ABC Orders</p>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="dashboard__stats">
+    @for (stat of stats; track stat.label) {
+      <div class="stat-card card">
+        <div class="stat-card__icon">{{ stat.icon }}</div>
+        <div class="stat-card__content">
+          <span class="stat-card__value">{{ stat.value }}</span>
+          <span class="stat-card__label">{{ stat.label }}</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Recent Orders -->
+  <div class="dashboard__section">
+    <div class="dashboard__section-header">
+      <h2>Pedidos Recientes</h2>
+      <a routerLink="/orders" class="btn btn-outline btn-sm">Ver todos</a>
+    </div>
+
+    <div class="card">
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Cliente</th>
+              <th>Estado</th>
+              <th>Monto</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (order of recentOrders; track order.id) {
+              <tr>
+                <td class="font-medium">{{ order.id }}</td>
+                <td>{{ order.customer }}</td>
+                <td>
+                  <span class="badge" [class]="getStatusClass(order.status)">
+                    {{ getStatusLabel(order.status) }}
+                  </span>
+                </td>
+                <td class="font-semibold">{{ order.amount }}</td>
+                <td class="text-muted">{{ order.date }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Only Section -->
+  @if (isAdmin()) {
+    <div class="dashboard__section">
+      <div class="dashboard__section-header">
+        <h2>🔐 Panel de Administrador</h2>
+      </div>
+      <div class="card p-4">
+        <p class="text-secondary">
+          Tienes acceso completo a todas las funcionalidades del sistema, incluyendo:
+          gestión de usuarios, reportes avanzados y configuración.
+        </p>
+      </div>
+    </div>
+  }
+</div>

@@ -1,1 +1,22 @@
-/* You can add global styles to this file, and also import other style files */
+/* ============================================
+   ABC Order Management Frontend
+   Estilos Globales
+   ============================================ */
+
+/* 
+ * Orden de importación:
+ * 1. Variables (tokens de diseño)
+ * 2. Reset (normalización)
+ * 3. Temas (oscuro/claro)
+ * 4. Tipografía (fuentes y texto)
+ * 5. Componentes (UI base)
+ * 6. Utilidades (helpers)
+ */
+
+@import url('./styles/_variables.css');
+@import url('./styles/_reset.css');
+@import url('./styles/_themes.css');
+@import url('./styles/_typography.css');
+@import url('./styles/_components.css');
+@import url('./styles/_tables.css');
+@import url('./styles/_utilities.css');

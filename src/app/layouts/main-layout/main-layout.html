@@ -1,0 +1,82 @@
+<!-- Main Layout Container -->
+<div class="layout">
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.sidebar--open]="isSidebarOpen">
+    <!-- Logo -->
+    <div class="sidebar__header">
+      <div class="sidebar__logo">
+        <span class="sidebar__logo-icon">📦</span>
+        <span class="sidebar__logo-text">ABC Orders</span>
+      </div>
+      <button class="sidebar__close" (click)="closeSidebar()">✕</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar__nav">
+      @for (item of visibleMenuItems; track item.route) {
+      <a
+        class="sidebar__item"
+        [routerLink]="item.route"
+        routerLinkActive="sidebar__item--active"
+        (click)="closeSidebar()"
+      >
+        <span class="sidebar__item-icon">{{ item.icon }}</span>
+        <span class="sidebar__item-label">{{ item.label }}</span>
+      </a>
+      }
+    </nav>
+
+    <!-- User Section -->
+    <div class="sidebar__footer">
+      <div class="sidebar__user">
+        <div class="avatar">
+          {{ currentUser()?.username?.charAt(0)?.toUpperCase() ?? '?' }}
+        </div>
+        <div class="sidebar__user-info">
+          <span class="sidebar__user-name">{{ currentUser()?.username }}</span>
+          <span class="sidebar__user-role">{{
+            currentUser()?.role === 'admin' ? 'Administrador' : 'Usuario'
+          }}</span>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" (click)="logout()">🚪 Salir</button>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile -->
+  @if (isSidebarOpen) {
+  <div class="sidebar-overlay" (click)="closeSidebar()"></div>
+  }
+
+  <!-- Main Content Area -->
+  <div class="main">
+    <!-- Header -->
+    <header class="header">
+      <div class="header__left">
+        <button class="hamburger-btn" (click)="toggleSidebar()">☰</button>
+        <h1 class="header__title">ABC Order Management</h1>
+      </div>
+
+      <div class="header__right">
+        <!-- Theme Toggle -->
+        <button
+          class="btn btn-icon btn-ghost"
+          (click)="toggleTheme()"
+          [attr.aria-label]="isDark() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+        >
+          @if (isDark()) { ☀️ } @else { 🌙 }
+        </button>
+
+        <!-- User Badge -->
+        <span class="badge" [class.badge-primary]="isAdmin()" [class.badge-info]="!isAdmin()">
+          {{ currentUser()?.role === 'admin' ? 'Admin' : 'Usuario' }}
+        </span>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+node_modules
+dist
+.git
+.vscode
+.editorconfig
+.gitignore
+README.md
+Dockerfile
+nginx.conf
+.dockerignore
+npm-debug.log
+proxy.conf.json
+angular.json
+*.md

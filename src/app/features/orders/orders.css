@@ -1,0 +1,203 @@
+/* ============================================
+   Orders Page Styles
+   ============================================ */
+
+.page-header {
+  margin-bottom: var(--space-6);
+}
+
+.page-header h1 {
+  font-size: var(--font-size-2xl);
+  margin-bottom: var(--space-1);
+}
+
+/* Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: var(--space-4);
+}
+
+@media screen and (min-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.stat-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-5);
+  transition: transform var(--transition-fast);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  margin-bottom: var(--space-1);
+}
+
+.stat-value {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  border-radius: var(--border-radius-lg);
+}
+
+.bg-primary-light { background-color: var(--color-primary-50); color: var(--color-primary-600); }
+.bg-warning-light { background-color: var(--color-warning-50); color: var(--color-warning-600); }
+.bg-success-light { background-color: var(--color-success-50); color: var(--color-success-600); }
+
+/* Filters */
+.filters-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+@media screen and (min-width: 768px) {
+  .filters-actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+
+.search-icon {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.search-box .input {
+  padding-left: var(--space-3); /* Reset and use padding-left carefully if search-icon is absolute */
+  text-indent: 24px;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.filter-group select {
+  min-width: 150px;
+}
+
+/* Modal Details Specifics */
+.order-info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+@media screen and (min-width: 640px) {
+  .order-info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.info-card {
+  background-color: var(--bg-secondary);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--border-radius-xl);
+  border: 1px solid var(--border-muted);
+}
+
+.info-card h3 {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.info-item {
+  margin-bottom: var(--space-3);
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+.info-item label {
+  color: var(--text-muted);
+  font-weight: var(--font-weight-medium);
+}
+
+.info-item span {
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+/* Tabla de items en modal */
+.modal-table-container {
+  border: 1px solid var(--border-default);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+}
+
+.table-sm th, .table-sm td {
+  padding: var(--space-3) var(--space-4);
+}
+
+.text-error {
+  color: var(--color-error-500);
+}
+
+.text-error:hover {
+  background-color: var(--color-error-50);
+}
+
+.status-manager {
+  background-color: var(--bg-secondary);
+  padding: var(--space-5);
+  border-radius: var(--border-radius-xl);
+  border: 1px solid var(--border-muted);
+}
+
+.status-manager h3 {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.status-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

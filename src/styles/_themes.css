@@ -1,0 +1,164 @@
+/* ============================================
+   TEMAS - Sistema de temas oscuro/claro
+   ABC Order Management Frontend
+   ============================================ */
+
+/* ========== TEMA CLARO (Por defecto) ========== */
+:root,
+[data-theme="light"] {
+  /* Fondos */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #f1f5f9;
+  --bg-inverse: #0f172a;
+
+  /* Superficies */
+  --surface-card: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-overlay: rgba(0, 0, 0, 0.5);
+
+  /* Textos */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+  --text-muted: #94a3b8;
+  --text-inverse: #ffffff;
+
+  /* Bordes */
+  --border-default: #e2e8f0;
+  --border-muted: #f1f5f9;
+  --border-strong: #cbd5e1;
+
+  /* Sidebar */
+  --sidebar-bg: #ffffff;
+  --sidebar-border: #e2e8f0;
+  --sidebar-item-hover: #f1f5f9;
+  --sidebar-item-active: #eff6ff;
+  --sidebar-item-active-text: #2563eb;
+
+  /* Header */
+  --header-bg: rgba(255, 255, 255, 0.8);
+  --header-border: #e2e8f0;
+
+  /* Inputs */
+  --input-bg: #ffffff;
+  --input-border: #e2e8f0;
+  --input-border-focus: #3b82f6;
+  --input-placeholder: #94a3b8;
+
+  /* Estados */
+  --color-focus-ring: rgba(59, 130, 246, 0.5);
+
+  /* Sombras específicas del tema */
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-dropdown: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* ========== TEMA OSCURO ========== */
+[data-theme="dark"] {
+  /* Fondos */
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-tertiary: #334155;
+  --bg-inverse: #f8fafc;
+
+  /* Superficies */
+  --surface-card: #1e293b;
+  --surface-elevated: #334155;
+  --surface-overlay: rgba(0, 0, 0, 0.7);
+
+  /* Textos */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-tertiary: #94a3b8;
+  --text-muted: #64748b;
+  --text-inverse: #0f172a;
+
+  /* Bordes */
+  --border-default: #334155;
+  --border-muted: #2d3748; /* Ligeramente más claro que el fondo secundario */
+  --border-strong: #475569;
+
+  /* Sidebar */
+  --sidebar-bg: #1e293b;
+  --sidebar-border: #334155;
+  --sidebar-item-hover: #334155;
+  --sidebar-item-active: rgba(59, 130, 246, 0.15);
+  --sidebar-item-active-text: #60a5fa;
+
+  /* Header */
+  --header-bg: rgba(30, 41, 59, 0.9);
+  --header-border: #334155;
+
+  /* Inputs */
+  --input-bg: #1e293b;
+  --input-border: #334155;
+  --input-border-focus: #60a5fa;
+  --input-placeholder: #64748b;
+
+  /* Estados */
+  --color-focus-ring: rgba(96, 165, 250, 0.5);
+
+  /* Sombras específicas del tema */
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+  --shadow-dropdown: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+}
+
+/* ========== APLICAR COLORES BASE ========== */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+/* ========== DETECCIÓN AUTOMÁTICA DEL SISTEMA ========== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    /* Fondos */
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --bg-inverse: #f8fafc;
+
+    /* Superficies */
+    --surface-card: #1e293b;
+    --surface-elevated: #334155;
+    --surface-overlay: rgba(0, 0, 0, 0.7);
+
+    /* Textos */
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-tertiary: #94a3b8;
+    --text-muted: #64748b;
+    --text-inverse: #0f172a;
+
+    /* Bordes */
+    --border-default: #334155;
+    --border-muted: #1e293b;
+    --border-strong: #475569;
+
+    /* Sidebar */
+    --sidebar-bg: #1e293b;
+    --sidebar-border: #334155;
+    --sidebar-item-hover: #334155;
+    --sidebar-item-active: rgba(59, 130, 246, 0.15);
+    --sidebar-item-active-text: #60a5fa;
+
+    /* Header */
+    --header-bg: rgba(30, 41, 59, 0.9);
+    --header-border: #334155;
+
+    /* Inputs */
+    --input-bg: #1e293b;
+    --input-border: #334155;
+    --input-border-focus: #60a5fa;
+    --input-placeholder: #64748b;
+
+    /* Estados */
+    --color-focus-ring: rgba(96, 165, 250, 0.5);
+
+    /* Sombras específicas del tema */
+    --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+    --shadow-dropdown: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+  }
+}

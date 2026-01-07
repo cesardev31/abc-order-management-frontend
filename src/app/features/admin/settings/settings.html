@@ -1,0 +1,140 @@
+<div class="page-header">
+  <div class="header-info">
+    <h1>⚙️ Configuración del Sistema</h1>
+    <p class="text-secondary">Personaliza el comportamiento y apariencia de tu plataforma</p>
+  </div>
+</div>
+
+<div class="settings-layout">
+  <!-- Tabs Navigation -->
+  <aside class="settings-nav">
+    <button 
+      class="nav-item" 
+      [class.active]="activeTab() === 'general'" 
+      (click)="activeTab.set('general')"
+    >
+      <span class="icon">🏠</span> General
+    </button>
+    <button 
+      class="nav-item" 
+      [class.active]="activeTab() === 'notifications'" 
+      (click)="activeTab.set('notifications')"
+    >
+      <span class="icon">🔔</span> Notificaciones
+    </button>
+    <button 
+      class="nav-item" 
+      [class.active]="activeTab() === 'security'" 
+      (click)="activeTab.set('security')"
+    >
+      <span class="icon">🔒</span> Seguridad
+    </button>
+  </aside>
+
+  <!-- Content Area -->
+  <main class="settings-content">
+    <div class="card p-8">
+      <form (ngSubmit)="saveSettings()">
+        
+        <!-- General Settings -->
+        @if (activeTab() === 'general') {
+          <section class="settings-section">
+            <h3 class="mb-6 font-bold text-lg">Ajustes de la Tienda</h3>
+            
+            <div class="form-group">
+              <label class="label">Nombre de la Tienda</label>
+              <input type="text" class="input" [(ngModel)]="settings.storeName" name="storeName">
+            </div>
+
+            <div class="form-group">
+              <label class="label">Email de Contacto</label>
+              <input type="email" class="input" [(ngModel)]="settings.contactEmail" name="email">
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="form-group">
+                <label class="label">Moneda Principal</label>
+                <select class="select" [(ngModel)]="settings.currency" name="currency">
+                  <option value="USD">USD - Dólar</option>
+                  <option value="EUR">EUR - Euro</option>
+                  <option value="MXN">MXN - Peso</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="label">Tasa de Impuestos (%)</label>
+                <input type="number" class="input" [(ngModel)]="settings.taxRate" name="tax">
+              </div>
+            </div>
+          </section>
+        }
+
+        <!-- Notifications -->
+        @if (activeTab() === 'notifications') {
+          <section class="settings-section">
+            <h3 class="mb-6 font-bold text-lg">Alertas de Email</h3>
+            
+            <div class="toggle-group mb-4">
+              <div class="toggle-info">
+                <span class="font-medium">Nuevos Pedidos</span>
+                <p class="text-xs text-muted">Recibe un correo por cada venta realizada.</p>
+              </div>
+              <input type="checkbox" [(ngModel)]="settings.notifications.newOrder" name="notif-orders">
+            </div>
+
+            <div class="toggle-group mb-4">
+              <div class="toggle-info">
+                <span class="font-medium">Stock Bajo</span>
+                <p class="text-xs text-muted">Aviso cuando un producto baje de 5 unidades.</p>
+              </div>
+              <input type="checkbox" [(ngModel)]="settings.notifications.lowStock" name="notif-stock">
+            </div>
+
+            <div class="toggle-group mb-4">
+              <div class="toggle-info">
+                <span class="font-medium">Reporte Semanal</span>
+                <p class="text-xs text-muted">Resumen ejecutivo cada lunes por la mañana.</p>
+              </div>
+              <input type="checkbox" [(ngModel)]="settings.notifications.weeklyReport" name="notif-weekly">
+            </div>
+          </section>
+        }
+
+        <!-- Security -->
+        @if (activeTab() === 'security') {
+          <section class="settings-section">
+            <h3 class="mb-6 font-bold text-lg">Medidas de Seguridad</h3>
+            
+            <div class="form-group">
+              <label class="label">Tiempo de Sesión (minutos)</label>
+              <input type="number" class="input" [(ngModel)]="settings.security.sessionTimeout" name="timeout">
+            </div>
+
+            <div class="toggle-group mb-6">
+              <div class="toggle-info">
+                <span class="font-medium">Autenticación de 2 Factores (2FA)</span>
+                <p class="text-xs text-muted">Añade una capa extra de protección a las cuentas admin.</p>
+              </div>
+              <input type="checkbox" [(ngModel)]="settings.security.twoFactor" name="2fa">
+            </div>
+
+            <div class="card bg-tertiary p-4 border-none">
+              <p class="text-sm text-secondary">
+                <strong>Nota:</strong> Los cambios en seguridad requerirán que todos los usuarios vuelvan a iniciar sesión.
+              </p>
+            </div>
+          </section>
+        }
+
+        <div class="divider mt-8 mb-6"></div>
+
+        <div class="flex justify-end gap-3">
+          <button type="button" class="btn btn-ghost" [disabled]="isSaving()">Restablecer</button>
+          <button type="submit" class="btn btn-primary" [disabled]="isSaving()">
+            @if (isSaving()) { <span class="spinner spinner-sm mr-2"></span> }
+            Guardar Cambios
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>

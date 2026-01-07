@@ -1,0 +1,58 @@
+/* ============================================
+   Auth Layout Styles
+   ============================================ */
+
+.auth-layout {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--space-4);
+}
+
+/* Background decoration */
+.auth-layout__background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.auth-layout__gradient {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    var(--color-primary-500) 0%,
+    transparent 40%
+  ),
+  radial-gradient(
+    circle at 70% 70%,
+    var(--color-secondary-500) 0%,
+    transparent 40%
+  );
+  opacity: 0.1;
+  animation: rotate 30s linear infinite;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Content area */
+.auth-layout__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+}
